@@ -9,14 +9,17 @@ const express=require('express')
 const cors = require('cors') 
 require("./config/db")
 
+// .. 
+const route= require('./router/route')
+
 const bookstoreserver=express()
 
 //4
 bookstoreserver.use(cors())
 bookstoreserver.use(express.json())
-
 //
-// bookstoreserver.use(route)
+bookstoreserver.use(route)
+
 // const PORT = 3000 || process.env.PORT
 
 // bookstoreserver.listen(3000,()=>{

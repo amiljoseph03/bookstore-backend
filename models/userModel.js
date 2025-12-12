@@ -8,7 +8,7 @@ const userSchema = mongoose.Schema({
   email: {
     type: String,
     required: true,
-    unique: tue,
+    unique: true,
   },
   password: {
     type: String,
@@ -29,4 +29,4 @@ const userSchema = mongoose.Schema({
   },
 });
 
-module.exports=mongoose.model('user',userSchema)
+module.exports=mongoose.model('User',userSchema)
