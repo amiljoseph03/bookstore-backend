@@ -33,24 +33,28 @@ exports.userRegister=async(req,res)=>{
 //   res.send('rqst received');
 // }
 // ............................................... ..............
-// export.userLogin=async(req,res)=>{
-//     console.log("inside fnctn")
 
-//     const {email,password}=req.bodytry{
-//         const existingUser= User.findOne({email})
-//         if(existingUser){
-//             if(existingUser.password==password){
-//                 res.status(200).json({message:"login success",existingUser})
-//             }
-//             else{
-//                 res.status(401).json("password mismatch")
-//             }
-//         } 
-//     }
-//     else{
-//          res.status(401).json("user not found")
-//     }
-// }
-// catch(err){
-//       res.status(500).json(err)
-// }
+
+exports.userLogin=async(req,res)=>{
+    console.log("inside fnctn")
+
+    const {email,password}=req.body
+    try{
+        const existingUser= await User.findOne({email})
+        if(existingUser){
+            if(existingUser.password==password){
+                res.status(200).json({message:"login success",existingUser})
+            }
+            else{
+                res.status(401).json("password mismatch")
+            }
+        } 
+    
+    else{
+         res.status(401).json("user not found")
+    }
+}
+catch(err){
+      res.status(500).json(err)
+}
+}
