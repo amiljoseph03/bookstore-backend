@@ -9,6 +9,7 @@ exports.userRegister=async(req,res)=>{
     const {username,email,password}=req.body
     try{
 
+        
     
 
     const existingUser = await User.findOne({email})
